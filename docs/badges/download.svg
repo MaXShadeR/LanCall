@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="486" height="76" role="img" aria-label="Download the latest version">
+  <rect width="486" height="76" rx="18" fill="#7C7BFF"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M48 22 L48 45"/>
+    <path d="M38 36 L48 46 L58 36"/>
+    <path d="M34 52 L34 57 a4 4 0 0 0 4 4 L58 61 a4 4 0 0 0 4 -4 L62 52"/>
+  </g>
+  <text x="78" y="48" fill="#FFFFFF" font-family="Verdana,DejaVu Sans,sans-serif" font-size="23" font-weight="bold">Download the latest version</text>
+</svg>

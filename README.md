@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://github.com/MaXShadeR/LanCall/releases/latest">
+    <img src="docs/badges/download.svg" alt="Download the latest version">
+  </a>
+</p>
+
+<p align="center">
   <img src="docs/banner.png" alt="LanCall" width="880">
 </p>
 
