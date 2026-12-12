@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/badges/version.svg" alt="version 2.77">
-  <img src="docs/badges/min-build.svg" alt="minimum supported build 2.77">
-  <img src="docs/badges/apk.svg" alt="APK 418 KB">
+  <img src="docs/badges/version.svg" alt="version 2.78">
+  <img src="docs/badges/min-build.svg" alt="minimum supported build 2.78">
+  <img src="docs/badges/apk.svg" alt="APK 422 KB">
   <img src="docs/badges/android.svg" alt="Android 7.0 or newer">
   <img src="docs/badges/languages.svg" alt="English and Arabic">
 </p>
@@ -80,7 +80,7 @@ and installs it itself.
 ## Install
 
 1. Open the [latest release](https://github.com/MaXShadeR/LanCall/releases/latest).
-2. Download `LanCall-2.77.apk` and open it. Android will ask once to allow installs from this app.
+2. Download `LanCall-2.78.apk` and open it. Android will ask once to allow installs from this app.
 3. Android 7.0 or newer.
 
 Every release raises the minimum supported build. A phone on an older build is refused on the
