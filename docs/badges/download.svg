@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="486" height="76" role="img" aria-label="Download the latest version">
-  <rect width="486" height="76" rx="18" fill="#7C7BFF"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M48 22 L48 45"/>
-    <path d="M38 36 L48 46 L58 36"/>
-    <path d="M34 52 L34 57 a4 4 0 0 0 4 4 L58 61 a4 4 0 0 0 4 -4 L62 52"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="424" height="100" role="img" aria-label="Download the latest version, version 2.96  ·  488 KB  ·  Android 7.0+">
+  <rect width="424" height="100" rx="22" fill="#7C7BFF"/>
+  <g fill="#FFFFFF" font-family="Verdana,DejaVu Sans,sans-serif" text-anchor="middle">
+    <text x="212" y="43" font-size="24" font-weight="bold">Download the latest version</text>
+    <text x="212" y="75" font-size="15" fill="#EDEBFF">version 2.96  ·  488 KB  ·  Android 7.0+</text>
   </g>
-  <text x="78" y="48" fill="#FFFFFF" font-family="Verdana,DejaVu Sans,sans-serif" font-size="23" font-weight="bold">Download the latest version</text>
 </svg>
