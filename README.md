@@ -89,8 +89,9 @@ purpose: an old build can be missing a fix that matters.
 
 ## Limits
 
-- **Same network only.** Both phones have to be on the same Wi-Fi, or on a VPN that carries the
-  discovery traffic. Nothing is relayed over the internet.
+- **Same network, or no network at all.** Both phones are on the same Wi-Fi, on a VPN that carries
+  discovery, or connected directly to each other with Connect directly. Nothing is relayed over the
+  internet.
 - **No cloud copy.** Messages live on the two phones. The only thing that leaves is the backup you
   ask for, to your own Drive.
 - **Android only.** There is no iPhone or desktop build.
