@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/MaXShadeR/LanCall/releases/latest">
+  <a href="https://github.com/MaXShadeR/LanCall/releases/latest/download/LanCall-2.96.apk">
     <img src="docs/badges/download.svg" alt="Download the latest version">
   </a>
 </p>
