@@ -12,12 +12,12 @@
 
 <p align="center">
   Calls, video calls, chat and file transfer between phones on the same Wi-Fi.<br>
-  No account, no server, and nothing leaves your network.
+  No account, no server. Your messages go straight from phone to phone.
 </p>
 
 <p align="center" dir="rtl">
   مكالمات صوت وفيديو وشات وملفات بين الموبايلات اللي على نفس الواي فاي.<br>
-  مفيش حساب ومفيش سيرفر، وكل حاجة بتفضل على شبكتك.
+  مفيش حساب ومفيش سيرفر. رسايلك بتروح من موبايلك للموبايل التاني مباشرة.
 </p>
 
 ## What it looks like
