@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/MaXShadeR/LanCall/releases/latest/download/LanCall-3.00.apk">
+  <a href="https://github.com/MaXShadeR/LanCall/releases/latest/download/LanCall-3.01.apk">
     <img src="docs/badges/download.svg" alt="Download the latest version">
   </a>
 </p>
@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-  <img src="docs/badges/version.svg" alt="version 3.00">
-  <img src="docs/badges/min-build.svg" alt="minimum supported build 3.00">
-  <img src="docs/badges/apk.svg" alt="APK 492 KB">
+  <img src="docs/badges/version.svg" alt="version 3.01">
+  <img src="docs/badges/min-build.svg" alt="minimum supported build 3.01">
+  <img src="docs/badges/apk.svg" alt="APK 496 KB">
   <img src="docs/badges/android.svg" alt="Android 7.0 or newer">
   <img src="docs/badges/languages.svg" alt="English and Arabic">
 </p>
@@ -86,7 +86,7 @@ and installs it itself.
 ## Install
 
 1. Open the [latest release](https://github.com/MaXShadeR/LanCall/releases/latest).
-2. Download `LanCall-3.00.apk` and open it. Android will ask once to allow installs from this app.
+2. Download `LanCall-3.01.apk` and open it. Android will ask once to allow installs from this app.
 3. Android 7.0 or newer.
 
 Every release raises the minimum supported build. A phone on an older build is refused on the
@@ -107,7 +107,7 @@ purpose: an old build can be missing a fix that matters.
 ## Under the hood
 
 - Java, the plain Android SDK, no third-party libraries.
-- About 490 KB.
+- About 500 KB.
 - Calls, chat, files and screen sharing run over the local network directly between the phones.
 - Every chat is encrypted with its own key pair, generated on the phone.
 
