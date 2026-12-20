@@ -162,7 +162,7 @@ footer a:hover{color:#fff}
 nav.nav{display:block;padding:0;position:sticky;top:0;z-index:60}
 nav.nav:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
  background:rgba(16,18,24,.9);border-bottom:1px solid var(--line);transition:opacity .3s ease}
-nav.nav.condensed:before{opacity:1}
+nav.nav.scrolled:before,nav.nav.condensed:before{opacity:1}
 nav.nav .nv{display:flex;align-items:center;gap:14px;padding:18px 0;position:relative;
  transform-origin:top center;transition:transform .3s cubic-bezier(.22,.7,.15,1)}
 nav.nav.condensed .nv{transform:scale(.94) translateY(-1px)}
@@ -226,6 +226,7 @@ html[dir=rtl] .f:hover .ic{transform:scale(1.09) rotate(5deg)}
     <a class="lnk" href="privacy.html" data-en="Privacy" data-ar="الخصوصية">الخصوصية</a>
     <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
   </div></nav>
+<div id="navTop" aria-hidden="true"></div>
 
 <div class="hero">
   <div class="glow" aria-hidden="true"></div>
@@ -420,9 +421,13 @@ html[dir=rtl] .f:hover .ic{transform:scale(1.09) rotate(5deg)}
   if(reduce||!('IntersectionObserver' in window)){ root.classList.remove('js'); return; }
 
   // nav condenses once the hero scrolls away (no scroll listeners)
-  var sent=document.getElementById('navSent'), nav=document.querySelector('nav.nav');
-  if(sent&&nav){
-    new IntersectionObserver(function(es){
+  var sent=document.getElementById('navSent'), top=document.getElementById('navTop'),
+      nav=document.querySelector('nav.nav');
+  if(nav){
+    if(top) new IntersectionObserver(function(es){
+      nav.classList.toggle('scrolled', !es[0].isIntersecting);
+    },{threshold:0}).observe(top);
+    if(sent) new IntersectionObserver(function(es){
       nav.classList.toggle('condensed', !es[0].isIntersecting);
     },{threshold:0}).observe(sent);
   }
