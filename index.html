@@ -147,19 +147,85 @@ footer a:hover{color:#fff}
  html[dir=rtl] h1{font-size:58px}
 }
 @media(prefers-reduced-motion:reduce){.btn{transition:none}}
+/* ---------- motion: transform + opacity only ---------- */
+@keyframes lcFadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes lcGlowIn{0%{opacity:0}42%{opacity:.78}100%{opacity:1}}
+@keyframes lcSettle{0%{opacity:0;transform:rotate(var(--rot)) translateY(calc(var(--ty) + 26px)) scale(.985)}
+ 100%{opacity:var(--op);transform:rotate(var(--rot)) translateY(var(--ty)) scale(1)}}
+@keyframes lcFloat{0%,100%{transform:rotate(var(--rot)) translateY(var(--ty))}
+ 50%{transform:rotate(var(--rot)) translateY(calc(var(--ty) - 7px))}}
+@keyframes lcSheen{0%{transform:translateX(-180%) skewX(-18deg)}55%,100%{transform:translateX(340%) skewX(-18deg)}}
+@keyframes lcSheenR{0%{transform:translateX(180%) skewX(18deg)}55%,100%{transform:translateX(-340%) skewX(18deg)}}
+@keyframes lcArrow{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+
+/* nav that condenses once the hero is behind you */
+nav.nav{display:block;padding:0;position:sticky;top:0;z-index:60}
+nav.nav:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+ background:rgba(16,18,24,.9);border-bottom:1px solid var(--line);transition:opacity .3s ease}
+nav.nav.condensed:before{opacity:1}
+nav.nav .nv{display:flex;align-items:center;gap:14px;padding:18px 0;position:relative;
+ transform-origin:top center;transition:transform .3s cubic-bezier(.22,.7,.15,1)}
+nav.nav.condensed .nv{transform:scale(.94) translateY(-1px)}
+
+/* phone shelf: rotation kept in vars so motion composes with it */
+.ph{--rot:0deg;--ty:0px;--op:1}
+.ph.l{--rot:-5deg;--ty:26px;--op:.66;transform:rotate(var(--rot)) translateY(var(--ty))}
+.ph.r{--rot:5deg;--ty:26px;--op:.66;transform:rotate(var(--rot)) translateY(var(--ty))}
+html[dir=rtl] .ph.l{--rot:5deg;transform:rotate(var(--rot)) translateY(var(--ty))}
+html[dir=rtl] .ph.r{--rot:-5deg;transform:rotate(var(--rot)) translateY(var(--ty))}
+
+/* download button sheen */
+.btn{position:relative;overflow:hidden}
+.btn .sh{position:absolute;top:-30%;bottom:-30%;inset-inline-start:0;width:34%;pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.30),transparent);
+ transform:translateX(-180%) skewX(-18deg)}
+html[dir=rtl] .btn .sh{background:linear-gradient(270deg,transparent,rgba(255,255,255,.30),transparent)}
+
+/* card and grid reactions */
+.f,.shot img,.box,.ic{transition:transform .28s cubic-bezier(.22,.7,.15,1),
+ box-shadow .28s ease,border-color .28s ease}
+.f:hover{transform:translateY(-3px);border-color:rgba(139,124,246,.34);
+ box-shadow:0 22px 48px rgba(0,0,0,.42),0 0 0 1px rgba(139,124,246,.10)}
+.f:hover .ic{transform:scale(1.09) rotate(-5deg);border-color:rgba(139,124,246,.55)}
+html[dir=rtl] .f:hover .ic{transform:scale(1.09) rotate(5deg)}
+.shot:hover img{transform:scale(1.035);box-shadow:0 24px 52px rgba(0,0,0,.55)}
+.btn:hover .ar{animation:lcArrow 1.15s ease-in-out infinite}
+.btn:hover .sh{animation-duration:1.9s}
+
+@media (prefers-reduced-motion:no-preference){
+ html.js .rv{opacity:0;transform:translateY(14px)}
+ html.js .rv.in{opacity:1;transform:none;
+  transition:opacity .5s ease,transform .62s cubic-bezier(.22,.7,.15,1)}
+ html.js .rv.in.f:hover{transform:translateY(-3px)}
+ html.js .rv.in.shot:hover img{transform:scale(1.035)}
+ html.js .hero .glow{animation:lcGlowIn 1.7s ease-out both}
+ html.js .hero .badge{animation:lcFadeUp .7s ease-out both}
+ html.js .hero h1{animation:lcFadeUp .85s cubic-bezier(.22,.7,.15,1) .07s both}
+ html.js .hero .sub{animation:lcFadeUp .85s cubic-bezier(.22,.7,.15,1) .16s both}
+ html.js .hero .cta{animation:lcFadeUp .85s cubic-bezier(.22,.7,.15,1) .25s both}
+ html.js .ph{opacity:0}
+ html.js .ph.l{animation:lcSettle .95s cubic-bezier(.22,.7,.15,1) .3s both,
+  lcFloat 7.5s ease-in-out 1.35s infinite}
+ html.js .ph.m{animation:lcSettle 1s cubic-bezier(.22,.7,.15,1) .42s both,
+  lcFloat 8.5s ease-in-out 1.5s infinite}
+ html.js .ph.r{animation:lcSettle .95s cubic-bezier(.22,.7,.15,1) .54s both,
+  lcFloat 8s ease-in-out 1.65s infinite}
+ html.js .btn .sh{animation:lcSheen 5.2s cubic-bezier(.4,0,.2,1) 1.5s infinite}
+ html.js[dir=rtl] .btn .sh{animation-name:lcSheenR}
+}
+
 </style>
+<script>(function(){try{if(window.matchMedia&&matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver" in window)document.documentElement.classList.add("js");}catch(e){}})();</script>
 </head>
 <body>
-<div class="wrap">
-  <nav>
+<nav class="nav"><div class="wrap nv">
     <a class="brand" href="./"><img src="icon.png" alt="LanCall" width="34" height="34"><span class="nm">LanCall</span></a>
     <span class="sp"></span>
     <a class="lnk" href="#features" data-en="Features" data-ar="المميزات">المميزات</a>
     <a class="lnk" href="#screens" data-en="Screens" data-ar="الشاشات">الشاشات</a>
     <a class="lnk" href="privacy.html" data-en="Privacy" data-ar="الخصوصية">الخصوصية</a>
     <button class="lang" id="lang" type="button" aria-label="Switch to English">EN</button>
-  </nav>
-</div>
+  </div></nav>
 
 <div class="hero">
   <div class="glow" aria-hidden="true"></div>
@@ -171,7 +237,7 @@ footer a:hover{color:#fff}
     </p>
     <div class="cta">
       <a class="btn dl" href="https://github.com/MaXShadeR/LanCall/releases/latest">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+        <span class="sh" aria-hidden="true"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
         <span data-en="Download" data-ar="تحميل">تحميل</span>
       </a>
       <p class="meta"><span class="ver">v3.02</span><i>·</i><span class="size">496 KB</span><i>·</i><span data-en="Android 7.0+" data-ar="أندرويد 7.0 أو أحدث">أندرويد 7.0 أو أحدث</span></p>
@@ -183,54 +249,55 @@ footer a:hover{color:#fff}
     <div class="ph r"><img src="docs/screens/screen-08-settings.png" alt="" width="206" height="458" loading="lazy"></div>
   </div></div>
 </div>
+<div id="navSent" aria-hidden="true"></div>
 
 <section id="features">
   <div class="wrap">
-    <p class="eyebrow" data-en="What it does" data-ar="بيعمل إيه">بيعمل إيه</p>
-    <h2 data-en="Everything a messenger does, on one network" data-ar="كل حاجة بيعملها مسنجر، بس على شبكتك">كل حاجة بيعملها مسنجر، بس على شبكتك</h2>
-    <p class="lead" data-en="Both phones are on the same Wi-Fi, so they find each other and talk directly. No sign-up, no phone number, no cloud." data-ar="الموبايلين على نفس الواي فاي، فبيلاقوا بعض وبيكلموا بعض مباشرة. مفيش تسجيل ولا رقم تليفون ولا كلاود.">الموبايلين على نفس الواي فاي، فبيلاقوا بعض وبيكلموا بعض مباشرة. مفيش تسجيل ولا رقم تليفون ولا كلاود.</p>
+    <p class="eyebrow rv" data-en="What it does" data-ar="بيعمل إيه">بيعمل إيه</p>
+    <h2 class="rv" data-en="Everything a messenger does, on one network" data-ar="كل حاجة بيعملها مسنجر، بس على شبكتك">كل حاجة بيعملها مسنجر، بس على شبكتك</h2>
+    <p class="lead rv" data-en="Both phones are on the same Wi-Fi, so they find each other and talk directly. No sign-up, no phone number, no cloud." data-ar="الموبايلين على نفس الواي فاي، فبيلاقوا بعض وبيكلموا بعض مباشرة. مفيش تسجيل ولا رقم تليفون ولا كلاود.">الموبايلين على نفس الواي فاي، فبيلاقوا بعض وبيكلموا بعض مباشرة. مفيش تسجيل ولا رقم تليفون ولا كلاود.</p>
     <div class="grid">
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a9 9 0 0 1 14 0"/><path d="M8.5 15.8a4.5 4.5 0 0 1 7 0"/><circle cx="12" cy="19" r="1.3" fill="currentColor" stroke="none"/></svg></div>
         <h3 data-en="It finds the other phone" data-ar="بيلاقي الموبايل التاني">بيلاقي الموبايل التاني</h3>
         <p data-en="The app opens on your network and lists the phones running LanCall. No pairing, no address to type. If discovery is blocked, call by IP and save it under a name." data-ar="التطبيق بيفتح على شبكتك وبيعرض الموبايلات اللي عليها LanCall. مفيش pairing ولا عنوان تكتبه. ولو الاكتشاف مقفول، اتصل بالـ IP واحفظه باسم.">التطبيق بيفتح على شبكتك وبيعرض الموبايلات اللي عليها LanCall. مفيش pairing ولا عنوان تكتبه. ولو الاكتشاف مقفول، اتصل بالـ IP واحفظه باسم.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.5 6.5l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.8 2.5A17.5 17.5 0 0 1 3.5 6.3 2.5 2.5 0 0 1 6 3.5Z"/></svg></div>
         <h3 data-en="Voice and video calls" data-ar="مكالمات صوت وفيديو">مكالمات صوت وفيديو</h3>
         <p data-en="One to one or a whole group. A call takes over the screen like a real phone call, even when the phone is locked, and keeps running with the screen off." data-ar="واحد لواحد أو جروب كامل. المكالمة بتاخد الشاشة زي مكالمة عادية، حتى لو الموبايل مقفول، وبتكمل والشاشة مقفولة.">واحد لواحد أو جروب كامل. المكالمة بتاخد الشاشة زي مكالمة عادية، حتى لو الموبايل مقفول، وبتكمل والشاشة مقفولة.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 15.5A2.5 2.5 0 0 1 17.5 18H8l-4 3V6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5Z"/></svg></div>
         <h3 data-en="Chat, files and voice notes" data-ar="شات وملفات وفويس نوت">شات وملفات وفويس نوت</h3>
         <p data-en="Read receipts and a typing indicator, photos, any file, and voice notes recorded with one tap. Search every conversation and pin what matters." data-ar="علامات قراءة ومؤشر كتابة، صور، أي ملف، وفويس نوت بتسجله بدوسة واحدة. بحث في كل المحادثات وتثبيت اللي بترجع له.">علامات قراءة ومؤشر كتابة، صور، أي ملف، وفويس نوت بتسجله بدوسة واحدة. بحث في كل المحادثات وتثبيت اللي بترجع له.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16.5V20"/></svg></div>
         <h3 data-en="Screen sharing" data-ar="مشاركة الشاشة">مشاركة الشاشة</h3>
         <p data-en="Share this phone's screen into a call or a chat and the other side sees it full screen. A bar in the chat takes you back to a share that is still running." data-ar="شارك شاشة الموبايل في مكالمة أو شات والتاني بيشوفها على طول الشاشة. شريط في الشات بيرجعك لمشاركة لسه شغالة.">شارك شاشة الموبايل في مكالمة أو شات والتاني بيشوفها على طول الشاشة. شريط في الشات بيرجعك لمشاركة لسه شغالة.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M16 5.5a3 3 0 0 1 0 5.6"/><path d="M17.5 19a5.6 5.6 0 0 0-2-4.3"/></svg></div>
         <h3 data-en="Groups" data-ar="جروبات">جروبات</h3>
         <p data-en="Make a group, name it, pick the phones in it. The owner can rename it, add or remove members, hand it over or delete it. Group chat and group calls." data-ar="اعمل جروب وسمّيه واختار الموبايلات اللي فيه. اللي عمله يقدر يغيّر الاسم، يضيف أو يشيل أعضاء، يسلّمه لغيره أو يمسحه. شات ومكالمات جروب.">اعمل جروب وسمّيه واختار الموبايلات اللي فيه. اللي عمله يقدر يغيّر الاسم، يضيف أو يشيل أعضاء، يسلّمه لغيره أو يمسحه. شات ومكالمات جروب.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3.2 19 6v5.4c0 4.3-2.9 7.4-7 9.4-4.1-2-7-5.1-7-9.4V6Z"/><path d="m9.2 12.2 2 2 3.6-3.8"/></svg></div>
         <h3 data-en="Encrypted between the two phones" data-ar="مشفّر بين الموبايلين">مشفّر بين الموبايلين</h3>
         <p data-en="Each chat has its own key pair, made on the phone. Files, calls and screen shares are encrypted too, and a key that changes shows a red warning." data-ar="كل شات له مفتاحه الخاص اللي بيتعمل على الموبايل. الملفات والمكالمات ومشاركة الشاشة كمان مشفّرة، ولو المفتاح اتغيّر بيظهر تحذير أحمر.">كل شات له مفتاحه الخاص اللي بيتعمل على الموبايل. الملفات والمكالمات ومشاركة الشاشة كمان مشفّرة، ولو المفتاح اتغيّر بيظهر تحذير أحمر.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4.5v4h-4"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 19.5v-4h4"/></svg></div>
         <h3 data-en="Nothing gets lost" data-ar="مفيش رسالة بتضيع">مفيش رسالة بتضيع</h3>
         <p data-en="Anything that could not be delivered waits, marked &quot;Waiting to send&quot;, and goes out when the phone is back. A retry never sends it twice." data-ar="أي حاجة مش عرفت توصل بتستنى، مكتوب عليها «مستنية تتبعت»، وبتخرج لما الموبايل يرجع. وإعادة المحاولة مش بتبعت مرتين.">أي حاجة مش عرفت توصل بتستنى، مكتوب عليها «مستنية تتبعت»، وبتخرج لما الموبايل يرجع. وإعادة المحاولة مش بتبعت مرتين.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.7-8.9 5.5 5.5 0 0 1 10.6-.6A4 4 0 0 1 17.5 18Z"/><path d="M12 12v5"/><path d="m9.8 14.6 2.2-2.4 2.2 2.4"/></svg></div>
         <h3 data-en="Backup in your own Drive" data-ar="باك أب في الدرايف بتاعك">باك أب في الدرايف بتاعك</h3>
         <p data-en="Chats, settings, call history and voice notes go to a hidden folder in your own Google Drive once a day, and come back on a new phone." data-ar="الشات والإعدادات وسجل المكالمات والفويس نوت بيتحفظوا في فولدر مخفي في Google Drive بتاعك مرة في اليوم، ويرجعوا على موبايل جديد.">الشات والإعدادات وسجل المكالمات والفويس نوت بيتحفظوا في فولدر مخفي في Google Drive بتاعك مرة في اليوم، ويرجعوا على موبايل جديد.</p>
       </div>
-      <div class="f">
+      <div class="f rv">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5v9"/><path d="m8.5 9 3.5 3.5L15.5 9"/><path d="M4.5 15v3A2.5 2.5 0 0 0 7 20.5h10a2.5 2.5 0 0 0 2.5-2.5v-3"/></svg></div>
         <h3 data-en="Updates itself" data-ar="بيحدّث نفسه">بيحدّث نفسه</h3>
         <p data-en="It checks for a newer version, verifies the file against its checksum and signature, then installs it. An old build can never land over a newer one." data-ar="بيشوف لو فيه إصدار أحدث، ويتأكد من الملف بالـ checksum والتوقيع، وبعدين يثبّته. ونسخة قديمة مستحيل تتحمّل فوق أحدث.">بيشوف لو فيه إصدار أحدث، ويتأكد من الملف بالـ checksum والتوقيع، وبعدين يثبّته. ونسخة قديمة مستحيل تتحمّل فوق أحدث.</p>
@@ -241,29 +308,29 @@ footer a:hover{color:#fff}
 
 <section id="screens" style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow" data-en="On the phone" data-ar="على الموبايل">على الموبايل</p>
-    <h2 data-en="Real screens, not mockups" data-ar="شاشات حقيقية، مش موك أب">شاشات حقيقية، مش موك أب</h2>
+    <p class="eyebrow rv" data-en="On the phone" data-ar="على الموبايل">على الموبايل</p>
+    <h2 class="rv" data-en="Real screens, not mockups" data-ar="شاشات حقيقية، مش موك أب">شاشات حقيقية، مش موك أب</h2>
     <div class="rail">
-      <div class="shot"><img src="docs/screens/screen-01-home.png" alt="Phones on your Wi-Fi" width="236" height="524" loading="lazy"><span data-en="Phones on your Wi-Fi" data-ar="الموبايلات على شبكتك">الموبايلات على شبكتك</span></div>
-      <div class="shot"><img src="docs/screens/screen-02-chat.png" alt="Chat, files and voice notes" width="236" height="524" loading="lazy"><span data-en="Chat, files, voice notes" data-ar="شات وملفات وفويس">شات وملفات وفويس</span></div>
-      <div class="shot"><img src="docs/screens/screen-03-video-call.png" alt="A video call" width="236" height="524" loading="lazy"><span data-en="A video call" data-ar="مكالمة فيديو">مكالمة فيديو</span></div>
-      <div class="shot"><img src="docs/screens/screen-04-group-chat.png" alt="Group chat" width="236" height="524" loading="lazy"><span data-en="Group chat" data-ar="شات جروب">شات جروب</span></div>
-      <div class="shot"><img src="docs/screens/screen-05-group-menu.png" alt="Group menu" width="236" height="524" loading="lazy"><span data-en="Group menu" data-ar="قائمة الجروب">قائمة الجروب</span></div>
-      <div class="shot"><img src="docs/screens/screen-06-group-details.png" alt="Group details" width="236" height="524" loading="lazy"><span data-en="Group details" data-ar="بيانات الجروب">بيانات الجروب</span></div>
-      <div class="shot"><img src="docs/screens/screen-07-screen-share.png" alt="Screen sharing" width="236" height="524" loading="lazy"><span data-en="Screen sharing" data-ar="مشاركة الشاشة">مشاركة الشاشة</span></div>
-      <div class="shot"><img src="docs/screens/screen-08-settings.png" alt="Settings" width="236" height="524" loading="lazy"><span data-en="Settings" data-ar="الإعدادات">الإعدادات</span></div>
-      <div class="shot"><img src="docs/screens/screen-09-add-by-ip.png" alt="Call by IP" width="236" height="524" loading="lazy"><span data-en="Call by IP" data-ar="اتصال بالـ IP">اتصال بالـ IP</span></div>
-      <div class="shot"><img src="docs/screens/screen-10-queue.png" alt="Waiting to send" width="236" height="524" loading="lazy"><span data-en="Waiting to send" data-ar="مستنية تتبعت">مستنية تتبعت</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-01-home.png" alt="Phones on your Wi-Fi" width="236" height="524" loading="lazy"><span data-en="Phones on your Wi-Fi" data-ar="الموبايلات على شبكتك">الموبايلات على شبكتك</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-02-chat.png" alt="Chat, files and voice notes" width="236" height="524" loading="lazy"><span data-en="Chat, files, voice notes" data-ar="شات وملفات وفويس">شات وملفات وفويس</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-03-video-call.png" alt="A video call" width="236" height="524" loading="lazy"><span data-en="A video call" data-ar="مكالمة فيديو">مكالمة فيديو</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-04-group-chat.png" alt="Group chat" width="236" height="524" loading="lazy"><span data-en="Group chat" data-ar="شات جروب">شات جروب</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-05-group-menu.png" alt="Group menu" width="236" height="524" loading="lazy"><span data-en="Group menu" data-ar="قائمة الجروب">قائمة الجروب</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-06-group-details.png" alt="Group details" width="236" height="524" loading="lazy"><span data-en="Group details" data-ar="بيانات الجروب">بيانات الجروب</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-07-screen-share.png" alt="Screen sharing" width="236" height="524" loading="lazy"><span data-en="Screen sharing" data-ar="مشاركة الشاشة">مشاركة الشاشة</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-08-settings.png" alt="Settings" width="236" height="524" loading="lazy"><span data-en="Settings" data-ar="الإعدادات">الإعدادات</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-09-add-by-ip.png" alt="Call by IP" width="236" height="524" loading="lazy"><span data-en="Call by IP" data-ar="اتصال بالـ IP">اتصال بالـ IP</span></div>
+      <div class="shot rv"><img src="docs/screens/screen-10-queue.png" alt="Waiting to send" width="236" height="524" loading="lazy"><span data-en="Waiting to send" data-ar="مستنية تتبعت">مستنية تتبعت</span></div>
     </div>
   </div>
 </section>
 
 <section style="padding-top:0">
   <div class="wrap">
-    <p class="eyebrow" data-en="Straight answers" data-ar="إجابات صريحة">إجابات صريحة</p>
-    <h2 data-en="What it does, and what it does not" data-ar="بيعمل إيه، ومش بيعمل إيه">بيعمل إيه، ومش بيعمل إيه</h2>
+    <p class="eyebrow rv" data-en="Straight answers" data-ar="إجابات صريحة">إجابات صريحة</p>
+    <h2 class="rv" data-en="What it does, and what it does not" data-ar="بيعمل إيه، ومش بيعمل إيه">بيعمل إيه، ومش بيعمل إيه</h2>
     <div class="two">
-      <div class="box">
+      <div class="box rv">
         <h3 data-en="It does" data-ar="بيعمل">بيعمل</h3>
         <ul>
           <li data-en="Send messages, files and voice notes straight from phone to phone." data-ar="بيبعت رسايل وملفات وفويس من موبايل لموبايل على طول.">بيبعت رسايل وملفات وفويس من موبايل لموبايل على طول.</li>
@@ -272,7 +339,7 @@ footer a:hover{color:#fff}
           <li data-en="Back up to a hidden folder in your own Google Drive, only if you turn it on." data-ar="باك أب في فولدر مخفي في Drive بتاعك، بس لو انت شغّلته.">باك أب في فولدر مخفي في Drive بتاعك، بس لو انت شغّلته.</li>
         </ul>
       </div>
-      <div class="box neg">
+      <div class="box neg rv">
         <h3 data-en="It does not" data-ar="ومش بيعمل">ومش بيعمل</h3>
         <ul>
           <li data-en="Work across the internet without a VPN. Nothing is relayed for you." data-ar="مش بيشتغل على النت من غير VPN. مفيش حاجة بتترحّل مكانك.">مش بيشتغل على النت من غير VPN. مفيش حاجة بتترحّل مكانك.</li>
@@ -285,18 +352,18 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<div class="wrap"><div class="final"><div class="card">
+<div class="wrap"><div class="final rv"><div class="card rv">
   <img class="ic" src="icon.png" alt="" width="66" height="66">
-  <h2 data-en="Put it on both phones" data-ar="نزّله على الموبايلين">نزّله على الموبايلين</h2>
-  <p class="lead" data-en="Install LanCall on two phones on the same Wi-Fi and they see each other." data-ar="ثبّت LanCall على موبايلين على نفس الواي فاي وهيشوفوا بعض.">ثبّت LanCall على موبايلين على نفس الواي فاي وهيشوفوا بعض.</p>
+  <h2 class="rv" data-en="Put it on both phones" data-ar="نزّله على الموبايلين">نزّله على الموبايلين</h2>
+  <p class="lead rv" data-en="Install LanCall on two phones on the same Wi-Fi and they see each other." data-ar="ثبّت LanCall على موبايلين على نفس الواي فاي وهيشوفوا بعض.">ثبّت LanCall على موبايلين على نفس الواي فاي وهيشوفوا بعض.</p>
   <a class="btn dl" href="https://github.com/MaXShadeR/LanCall/releases/latest">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+    <span class="sh" aria-hidden="true"></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
     <span data-en="Download" data-ar="تحميل">تحميل</span>
   </a>
   <p class="meta" style="margin-top:14px"><span class="ver">v3.02</span><i>·</i><span class="size">496 KB</span><i>·</i><span data-en="Android 7.0+" data-ar="أندرويد 7.0 أو أحدث">أندرويد 7.0 أو أحدث</span></p>
 </div></div>
 
-<footer>
+<footer class="rv">
   <span class="cc" data-en="Created by Mohamed Mamdouh" data-ar="من صنع محمد ممدوح">من صنع محمد ممدوح</span>
   <span class="sp"></span>
   <a href="privacy.html" data-en="Privacy" data-ar="الخصوصية">الخصوصية</a>
@@ -344,6 +411,46 @@ footer a:hover{color:#fff}
       })
       .catch(function(){});
   }
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)){ root.classList.remove('js'); return; }
+
+  // nav condenses once the hero scrolls away (no scroll listeners)
+  var sent=document.getElementById('navSent'), nav=document.querySelector('nav.nav');
+  if(sent&&nav){
+    new IntersectionObserver(function(es){
+      nav.classList.toggle('condensed', !es[0].isIntersecting);
+    },{threshold:0}).observe(sent);
+  }
+
+  // staggered reveals
+  var els=[].slice.call(document.querySelectorAll('.rv'));
+  var counts=new Map();
+  els.forEach(function(el){
+    var g=el.closest('section,.hero,footer,.final')||el.parentNode;
+    var i=counts.get(g)||0; counts.set(g,i+1);
+    el.style.transitionDelay=Math.min(i,6)*72+'ms';
+  });
+  if(!('IntersectionObserver' in window)) return;
+  function sweep(){
+    for(var i=0;i<els.length;i++){
+      var el=els[i];
+      if(el.classList.contains('in')) continue;
+      if(el.getBoundingClientRect().top < window.innerHeight*0.94){
+        el.classList.add('in'); io.unobserve(el);
+      }
+    }
+  }
+  var io=new IntersectionObserver(function(){ sweep(); },
+    {rootMargin:'0px 0px -6% 0px',threshold:0.06});
+  els.forEach(function(el){ io.observe(el); });
+
+  // if something never intersects (very tall element), reveal after a beat
+  setTimeout(sweep, 1400);
 })();
 </script>
 </body>
